@@ -80,12 +80,14 @@ def ask_ai_to_debug(error_log: str, current_content: str, loop_count: int):
 
 【あなたのタスク】
 このエラー（S3バックエンドの未初期化や認証エラー）を一時的に回避し、ローカルで検証を継続できるようにするため、
-backend.tf を「localバックエンド」に書き換えた正しいHCLコードのみを出力してください。
+backend.tf の内容を、S3バックエンドではなく、ローカルに状態を保存する「localバックエンド」に書き換えた
+正しいHCLコードのみを出力してください。
 Markdownのバッククォート(```)などの装飾は一切含めないでください。
 """
     
+    # 最新モデル名 'gemini-3.5-flash' に確実に修正
     response = client.models.generate_content(
-        model='gemini-2.5-flash',
+        model='gemini-3.5-flash',
         contents=user_prompt,
         config={'system_instruction': SYSTEM_PROMPT}
     )
